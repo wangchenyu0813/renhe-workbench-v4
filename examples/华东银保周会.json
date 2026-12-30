@@ -1,0 +1,8 @@
+{
+  "schema": "rh-studio-1",
+  "name": "华东银保周会工作台",
+  "desc": "对比渠道、复盘网点并落实行动单",
+  "img": 0,
+  "agents": [8, 10, 1],
+  "tasks": ["#/workbench/channel/compare", "#/workbench/channel/diagnose", "#/workbench/channel/action", "#/report", "#/flows/replay/F2"]
+}
