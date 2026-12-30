@@ -1,0 +1,24 @@
+/* 指标中心（指标目录 / 指标卡详情 / 发布与签认 / 指标服务 / 健康度看板） */
+.rhmt-root{font-variant-numeric:tabular-nums;--mt-bd:1px solid #e5e7ed;--mt-red:#b51f32;--mt-soft:#fff6f6;--mt-dim:#656b7a;--mt-ink:#252932}
+.rhmt-root h2{font-size:15.5px;font-weight:640;color:#292b35}
+.rhmt-root h3{margin:0}
+.rhmt-root button{text-align:left}
+.mt-tabs{display:flex;gap:30px;border-bottom:1px solid var(--rh-line,#e8e8ed);margin-top:18px}
+.mt-tabs button{position:relative;height:46px;padding:0 0 10px;font-size:15px;color:#676b76;background:none;border:0;white-space:nowrap}
+.mt-tabs button:hover{color:var(--mt-red)}
+.mt-tabs button.selected{color:var(--mt-ink);font-weight:600}
+.mt-tabs button.selected:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:currentColor}
+.mt-tabs small{display:inline-block;margin-left:6px;padding:0 6px;min-width:18px;text-align:center;font-size:11.5px;line-height:17px;border-radius:9px;background:#fbe6e7;color:#b01c30;font-weight:600}
+.mt-body{margin-top:16px}
+.mt-body>*+*{margin-top:14px}
+
+.rhmt-root .rh-heading p{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:640px}
+@container (max-width:760px){.rhmt-root .rh-heading p{white-space:normal;overflow:visible;max-width:none}}
+/* 知识库详情页：被指标卡引用 */
+.mt-kbref{margin-top:14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;border:1px solid #e6d9c2;border-radius:11px;background:#fdf8ef;padding:10px 13px}
+.mt-kbref-h{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:#8a6a33;margin-right:4px}
+.mt-kbref button{display:inline-flex;align-items:center;gap:6px;height:29px;padding:0 10px;border-radius:8px;border:1px solid #e3d3b7;background:#fff;font-size:12px;color:#5c4a2c;cursor:pointer}
+.mt-kbref button:hover{border-color:#c9a46a;color:#8a5a14}
+.mt-kbref button small{font-size:10.5px;color:#9a8a70}
+.mt-kbref button:hover small{color:#a0763a}
+.mt-copy{margin:8px 0 0;max-height:300px;overflow:auto;white-space:pre-wrap;background:#f7f8fa;border:1px solid #eceef2;border-radius:10px;padding:12px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;line-height:1.7;color:#363b48}

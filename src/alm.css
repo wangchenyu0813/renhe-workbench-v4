@@ -1,0 +1,72 @@
+.alx-wrap{--ar:#b51f32;--al:#e7e9ee;--am:#626c79;--ab:#4175ca;--ag:#c86952;container-type:inline-size;font-size:14px;line-height:1.6;color:#202532;font-variant-numeric:tabular-nums;padding-bottom:18px}
+.alx-wrap :is(button,input,select,summary){cursor:pointer}
+.alx-wrap :focus-visible{outline:2px solid var(--ar);outline-offset:2px}
+.alx-wrap small,.alx-wrap p{font-size:13px;color:var(--am);font-weight:400}
+.alx-wrap p{margin:8px 0;line-height:1.7}
+.alx-wrap h3{font-size:16px;font-weight:650}
+.alx-wrap svg{vertical-align:middle;flex:none}
+.alx-row,.alx-btn,.alx-text,.alx-tabs,.alx-tabs button,.alx-source b,.alx-summary b,.alx-legend{display:flex;align-items:center;gap:7px}
+.alx-tabs{border-bottom:1px solid var(--al);gap:clamp(18px,3.5cqw,44px)}
+.alx-tabs button{color:var(--am);padding:12px 1px 15px;border-bottom:2px solid transparent;font-weight:500}
+.alx-tabs button span{display:grid;place-items:center;width:22px;height:22px;font:600 12px system-ui;border-radius:50%;background:#f2f3f5}
+.alx-tabs button[aria-pressed=true],.alx-tabs button:hover{color:var(--ar);border-color:var(--ar)}
+.alx-tabs button[aria-pressed=true] span{background:var(--ar);color:#fff}
+.alx-tabs small,.alx-text{margin-left:auto}
+.alx-row{justify-content:space-between;gap:12px;flex-wrap:wrap}
+.alx-btn,.alx-source select{border:1px solid #dfe2e7;background:#fff;color:#384254;border-radius:9px;min-height:36px;padding:6px 12px;font-weight:500;font-size:13px;justify-content:center}
+.alx-btn:hover,.alx-source select:hover{background:#f8f9fb;border-color:#c9ced7}
+.alx-wrap .alx-red{color:#fff;background:var(--ar);border-color:var(--ar)}
+.alx-wrap .alx-red:hover{background:#9a1729}
+.alx-source{margin:17px 0;color:#495466;font-size:13px}
+.alx-source .alx-row{justify-content:flex-start;gap:16px}
+.alx-ok,.alx-warn{font-size:12px;padding:3px 9px;background:#edf8f4;color:#127059;border-radius:6px}
+.alx-warn{background:#fff4ec;color:#974521}
+.alx-text{font-size:13px;color:#992438;min-height:32px}
+.alx-text:hover{text-decoration:underline}
+.alx-def{padding:8px 17px;margin-top:10px;border-radius:12px;background:#f8f9fb}
+.alx-def b{display:inline-flex;color:#293345}
+.alx-grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(285px,1fr);gap:18px;align-items:start}
+.alx-panel{border:1px solid var(--al);padding:clamp(16px,2.3cqw,26px);border-radius:16px;background:white;min-width:0}
+.alx-metrics{display:grid;grid-template-columns:repeat(3,1fr);margin-bottom:23px;padding-bottom:18px;border-bottom:1px solid var(--al);gap:8px}
+.alx-metrics strong{display:block;font-size:clamp(19px,2.25cqw,28px);font-weight:620;letter-spacing:-.5px;white-space:nowrap}
+.alx-metrics>div:last-child strong{color:#a12538}
+.alx-metrics small{font-size:12px}
+.alx-wrap details{margin-top:12px;font-size:13px;color:#4e5566}
+.alx-wrap summary{color:#982838}
+.alx-wrap table{border-collapse:collapse;text-align:right;font-size:13px;width:100%;margin:15px 0}
+.alx-wrap :is(td,th){padding:8px 4px;border-bottom:1px solid var(--al)}
+.alx-wrap :is(td,th):first-child{text-align:left}
+.alx-wrap th{font-weight:500;color:var(--am);background:#f8f9fb}
+.alx-wrap .alx-legend{gap:15px;color:#566174;font-size:12px;flex-wrap:wrap}
+.alx-legend span:before{content:"";display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px;background:var(--ab)}
+.alx-legend span+span:before,.alx-costlegend span:first-child:before{background:var(--ag)}
+.alx-costlegend span+span:before{background:#e5ab41}
+.alx-chart{display:flex;position:relative;margin:23px 0 42px 39px;height:192px;background:repeating-linear-gradient(to top,#e9ebef 0 1px,transparent 1px 31.25%)}
+.alx-chart>div:not(.alx-scale){display:flex;justify-content:center;align-items:flex-end;gap:3px;flex:1;position:relative}
+.alx-chart i{display:block;width:28%;max-width:24px;border-radius:4px 4px 0 0;background:var(--ab)}
+.alx-chart i+i{background:var(--ag)}
+.alx-chart>div:hover i{filter:brightness(.93)}
+.alx-chart span{position:absolute;top:103%;font-size:12px;color:#596475;white-space:nowrap}
+.alx-chart .alx-scale{position:absolute;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end;right:calc(100% + 9px);bottom:-10px;height:calc(93.75% + 20px)}
+.alx-chart .alx-scale span{position:static}
+.alx-bottom{display:flex;justify-content:flex-end;margin-top:17px}
+.alx-control{display:block;margin:19px 0}
+.alx-control span{display:flex;align-items:center;justify-content:space-between;font-size:13px;color:#444e5f}
+.alx-control b{font-size:15px;color:#252d39}
+.alx-control input{width:100%;accent-color:var(--ar);margin-top:7px;height:20px}
+.alx-summary{padding:13px 14px;background:#fff6f5;color:#604343;font-size:13px;line-height:1.8;border-radius:11px;margin:18px 0}
+.alx-summary b{color:#9d2334;margin-bottom:4px}
+.alx-params>.alx-btn{width:100%}
+.alx-stack{margin:14px 0;font-size:13px}
+.alx-stack>div+div{display:flex;background:#f1f3f6;border-radius:4px;overflow:hidden;height:13px;margin-top:7px}
+.alx-stack i{background:var(--ab)}
+.alx-stack+.alx-stack i{background:var(--ag)}
+.alx-stack+.alx-stack i+i{background:#e5ab41}
+.alx-topic{display:flex;gap:18px;align-items:flex-start;padding:14px 0;border-top:1px solid var(--al)}
+.alx-topic span{padding:3px 9px;border-radius:7px;background:#f4f6fa;color:#435270;font-size:13px;flex:none}
+.alx-topic p{margin:3px 0 0}
+.alx-note{display:block;font-size:13px;font-weight:500;margin-top:10px}
+.alx-note textarea{width:100%;display:block;resize:vertical;line-height:1.7;border-radius:9px;border:1px solid #dfe2e7;padding:10px;margin:7px 0 14px;font-weight:400}
+.alx-wrap .alx-disclaimer{display:block;font-size:12px;margin-top:14px}
+@container(max-width:780px){.alx-grid{grid-template-columns:1fr}.alx-source .alx-row{gap:8px}.alx-metrics strong{font-size:21px}}
+@container(max-width:490px){.alx-tabs small,.alx-tabs button span{display:none}.alx-tabs{gap:15px}.alx-wrap .alx-panel{padding:13px}.alx-metrics{gap:3px}.alx-metrics strong{font-size:17px}.alx-metrics small{display:block;font-size:12px}.alx-chart{margin-left:32px}.alx-wrap :is(th,td){font-size:12px;padding:6px 2px}.alx-wrap .alx-text{margin-left:0}.alx-topic{gap:8px}.alx-wrap button{min-height:40px}}

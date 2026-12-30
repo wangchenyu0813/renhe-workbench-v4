@@ -1,0 +1,81 @@
+/* 续期管理工作台的效果验证。 */
+body:has(#view-workbench.on :is(.rp-work, .rh-line[data-go="#/workbench/renew/impact"])) #rh-actions{display:none}
+@media(max-width:700px){
+ body:has(#view-workbench.on .rp-work) #crumb>:not([data-go="#/workbench/renew"]){display:none}
+}
+.rh-container.rp-work{max-width:1290px}
+.rp-pilot{--mt-bd:1px solid var(--rh-line);--mt-ink:var(--rh-ink);--mt-dim:var(--rh-dim);--mt-red:var(--rh-red);container-type:inline-size;font-size:13.5px;color:var(--mt-ink);line-height:1.6;font-variant-numeric:tabular-nums}
+.rp-pilot h1{font-size:24px;line-height:1.5;font-weight:650}
+.rp-pilot h2{font-size:16px;line-height:1.5;font-weight:610;margin:0}
+.rp-pilot .rp-context{font-size:13.5px;margin:6px 0 23px;color:#545864}
+.rp-context span{margin-left:12px;display:inline-block;color:#707582;font-size:12.5px}
+.rp-top button{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0;font-size:13px;color:var(--rh-dim)}
+.rp-top button:hover{color:var(--rh-red)}
+.rp-pilot p{font-size:12.5px;line-height:1.65;margin:8px 0 0;color:var(--mt-dim)}
+.rp-pilot small,.rp-title>span{font-size:12px;color:var(--mt-dim);font-weight:400}
+.rp-top,.rp-title,.rp-total{display:flex;align-items:center;justify-content:space-between;gap:6px 16px;flex-wrap:wrap}
+.rp-top{margin-bottom:16px;gap:10px}
+.rp-layout{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);gap:16px;align-items:start}
+.rp-box{border:var(--mt-bd);border-radius:14px;padding:18px;min-width:0;background:#fff}
+.rp-pilot table{width:100%;border-collapse:collapse;margin:16px 0}
+.rp-pilot th,.rp-pilot td{font-variant-numeric:tabular-nums;font-size:13px;padding:10px 6px;border-bottom:var(--mt-bd);text-align:right;color:var(--mt-ink);font-weight:400}
+.rp-pilot th:first-child{text-align:left}
+.rp-pilot thead th{font-size:12px;color:var(--mt-dim);background:#f7f8fa}
+.rp-comparison td,.rp-comparison tbody th{height:52px}
+.rp-comparison td:last-child{font-weight:600}
+.rp-pilot .rp-link{display:inline-flex;align-items:baseline;gap:2px;font-size:inherit;color:inherit;padding:0;background:none;border:0;font-weight:inherit;line-height:inherit;cursor:pointer}
+.rp-link .rh-svg{transform:translateY(2px);color:#969da9;flex-shrink:0}
+.rp-pilot .rp-link:hover,.rp-link:hover .rh-svg,.rp-pilot summary:hover{color:var(--mt-red)}
+.rp-explain .rp-link{margin-right:5px;color:var(--mt-ink);font-weight:550}
+.rp-edit,.rp-task{margin-top:16px}
+.rp-edit{border-top:var(--mt-bd);padding-top:14px}
+.rp-pilot summary{display:flex;align-items:center;gap:8px;list-style:none;font-weight:560;cursor:pointer}
+.rp-pilot summary::-webkit-details-marker{display:none}
+.rp-pilot summary svg:last-child{margin-left:auto}
+.rp-pilot details[open]>summary svg:last-child{transform:rotate(180deg)}
+.rp-edit table{table-layout:fixed;margin-bottom:0}
+.rp-edit th:first-child{width:35%}
+.rp-edit td,.rp-edit tbody th{padding:5px 4px}
+.rp-pilot input:not([type=checkbox]),.rp-pilot select{background:#fff;color:var(--mt-ink);padding:5px 7px;height:34px;border:1px solid #daddE5;border-radius:7px;font:inherit;font-size:13px;min-width:0;width:100%;box-sizing:border-box}
+.rp-pilot input[type=number]{text-align:right;font-variant-numeric:tabular-nums}
+.rp-pilot :is(input,select,button,summary):focus-visible{outline:2px solid #a6afbc;outline-offset:1px}
+#rp-net{margin:14px 0 16px;background:#f6f7f9;padding:12px 14px;border-radius:10px}
+.rp-total b{font-size:18px;line-height:1.4}
+.rp-pilot .rp-attn{color:#925314}
+.rp-money{display:grid;gap:8px}
+.rp-money>div{display:grid;grid-template-columns:12px minmax(0,1fr) minmax(74px,28%);gap:5px;align-items:center}
+.rp-money>div>span{color:var(--mt-dim)}
+.rp-review{border-top:var(--mt-bd);margin-top:14px;padding-top:14px;display:grid;gap:8px}
+.rp-review label{display:flex;gap:8px;cursor:pointer}
+.rp-review input[type=checkbox]{width:15px;height:15px;margin:3px 0 0;accent-color:#465668;flex-shrink:0}
+.rp-task-info{display:grid;grid-template-columns:1.1fr 1.4fr 1.1fr .8fr;gap:14px;margin-top:16px}
+.rp-task-info b,.rp-task-info span{display:block;overflow-wrap:anywhere}
+.rp-task-info b{font-size:12px;color:var(--mt-dim);font-weight:450;margin-bottom:4px}
+#rp-record{display:grid;grid-template-columns:160px minmax(0,1fr) 150px auto;gap:10px;align-items:end;margin:14px 0}
+#rp-record label{display:grid;gap:6px;min-width:0}
+.rp-log{border-top:var(--mt-bd);padding-top:12px}
+.rp-log h3{font-size:13px}
+.rp-log p{overflow-wrap:anywhere}
+@container (max-width:870px){
+ .rp-layout{grid-template-columns:minmax(0,1fr)}
+ .rp-task-info,#rp-record{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@container (max-width:520px){
+ .rp-pilot h1{font-size:21px}
+ .rp-pilot .rp-context{font-size:13px;margin-bottom:17px}
+ .rp-context span{display:block;margin:4px 0 0;font-size:12px}
+ .rp-top{margin-bottom:10px}
+ .rp-box{padding:12px}
+ .rp-pilot td,.rp-pilot th,.rp-pilot thead th{font-size:12px;padding:8px 3px;overflow-wrap:anywhere}
+ .rp-comparison{table-layout:fixed}
+ .rp-comparison th:first-child{width:28%}
+ .rp-comparison th:last-child{width:32%}
+ .rp-comparison .rp-link .rh-svg{display:none}
+ .rp-edit :is(thead,tbody,tr){display:grid}
+ .rp-edit tr{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .rp-edit thead th:first-child{display:none}
+ .rp-edit tbody th:first-child{grid-column:1/-1;border:0;width:auto;padding-bottom:2px}
+ .rp-edit input[type=date]{font-size:11px;padding:4px}
+ .rp-pilot summary{flex-wrap:wrap}
+ #rp-record,.rp-task-info{grid-template-columns:minmax(0,1fr)}
+}
