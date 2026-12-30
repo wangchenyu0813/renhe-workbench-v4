@@ -1,0 +1,6 @@
+{
+  "name": "renhe-ai-workbench",
+  "private": true,
+  "scripts": { "build": "node build.cjs", "test": "node qa/brands.cjs && node qa/regression.cjs index.html && node qa/studios.cjs && node qa/metrics.cjs && node qa/renewtest.cjs && node qa/mtservice.cjs && node qa/hierarchy.cjs && node qa/workbench.cjs && node qa/schedule.cjs && node qa/portal.cjs && node qa/questions.cjs && node qa/brief.cjs && node qa/focus.cjs && node qa/monitor.cjs && node qa/capture.cjs && node qa/snapshots.cjs && node qa/details.cjs && node qa/live.cjs && node qa/familyops.cjs && node qa/morning.cjs" },
+  "devDependencies": { "lucide": "1.8.0", "playwright": "^1.58.0" }
+}
