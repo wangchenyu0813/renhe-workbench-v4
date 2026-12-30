@@ -1,0 +1,4 @@
+PASS catalog, search intent, assistant, task follow-up, resume
+PASS custom workspace, role separation, JSON import / export, record download
+PASS all 12 workspaces + copy, contextual Q&A, global search, institution filter
+PASS responsive workspace shell 375–1920px, zero page errors, no network traffic

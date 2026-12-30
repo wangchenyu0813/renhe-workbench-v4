@@ -1,0 +1,16 @@
+✓ channel 银保渠道的缺口有多大？ 查看银保归因 #/workbench/channel/diagnose?c=0&t=0&p=0&f=0
+✓ biz 哪些案件需要优先处理？ 进入首件复核 #/review/T-2611-0081
+✓ mgr 仁和家经营进展如何？ 查看经营总览 #/workbench/family/ops/overview
+✓ product 不同年龄段的家庭最关心什么？ 对比家庭需求 #/workbench/product/need
+✓ cfg 团险保全审核为什么需要复测？ 补样与复测 #/builder/B6/5
+✓ channel 哪个渠道的新业务价值最高？ 查看渠道对比 #/workbench/channel/compare?t=0&p=0&f=0
+✓ biz 如何核对理赔补件清单？ 生成材料清单 #/kb/ask/tpl/claim
+✓ product 当前服务组合是否超预算？ 调整服务组合 #/workbench/product/design
+✓ mgr 银保渠道的缺口有多大？ 查看银保归因 #/workbench/channel/diagnose?c=0&t=0&p=0&f=0
+✓ cfg 今天数字员工运行情况如何？ 打开运行监控 #/platform/monitor
+✓ channel 费用率包含哪些分摊？ 比较费用口径 #/workbench/channel/compare?f=1&t=0&p=0
+✓ biz 发票和清单金额不一致怎么办？ 核对原始材料 #/review/T-2611-0079
+✓ product 联合评审前还要检查什么？ 查看评审材料 #/workbench/product/review
+✓ mgr 续期率变化的主要原因是什么？ 查看续期率趋势 #/workbench/cockpit?metric=renew
+✓ cfg 哪些知识即将到期？ 查看版本管理 #/kb/gov/version
+PASS 15 个岗位推荐问题、直接提问、模拟回答、后续办理与岗位权限

@@ -1,0 +1,5 @@
+✓ alm/gap 核验来源、错期阻断、时点对齐、三参数联动、成本收益计算、四部门议题保存与恢复
+✓ family/journey 服务四阶段、知识依据、原理赔深链与返回、转办、模拟接单、二次跟进、回访归档
+✓ channel/compare 费用归集、产品分拆勾稽、期间、下钻、草稿回读、去重派发、反馈、跨角色隔离
+✓ product/need 客群切换、保障与服务联动、超预算拦截、重签、冻结送审版本、修订、复盘、岗位权限
+PASS { width: 1280, height: 720 } 4 studios, 12 saved records, zero page errors

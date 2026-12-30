@@ -1,0 +1,75 @@
+const {chromium}=require('playwright')
+const assert=require('node:assert/strict')
+const fs=require('node:fs'),path=require('node:path')
+const {pathToFileURL}=require('node:url')
+const file=pathToFileURL(path.resolve(process.argv[2]||'index.html')).href
+const chrome=process.env.CHROME||'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
+const base='#/platform/monitor',live=base+'/live'
+async function run(browser,width){
+ const page=await browser.newPage({viewport:{width,height:880},reducedMotion:'reduce',serviceWorkers:'block'})
+ const errors=[]
+ page.setDefaultTimeout(5000)
+ page.on('pageerror',e=>errors.push(e.message))
+ await page.route(/^https?:/i,r=>{errors.push('意外联网 '+r.request().url());return r.abort()})
+ await page.clock.install()
+ const view=page.locator('#view-platform.on')
+ const rows=view.locator('.rt-live-item'),toggle=view.locator('[data-rt=toggle-live]')
+ const progress=()=>rows.locator('progress').evaluateAll(list=>list.map(p=>p.value))
+ const fromMenu=async()=>{
+  await view.locator('.rt-nav [data-go="'+live+'"]').click()
+  await rows.first().waitFor()
+ }
+ const scope=async(org,count)=>{
+  await page.locator('#wsName').click()
+  await page.locator('#wsMenu [data-ws="'+org+'"]').click()
+  assert.equal(await rows.count(),count)
+  if(org!=='全公司')for(const s of await rows.locator('.rt-live-task small').allInnerTexts())assert.equal(s,org)
+ }
+ try{
+  await page.goto(file+base)
+  await fromMenu()
+  assert.equal(await rows.count(),6)
+  assert.ok(await view.locator('.rt-live').evaluate(el=>el.scrollWidth<=el.clientWidth))
+  await toggle.click()
+  const frozen=await progress()
+  await page.clock.runFor(2400)
+  assert.deepEqual(await progress(),frozen)
+  await toggle.click()
+  await page.clock.runFor(2200)
+  assert.ok((await progress())[0]>frozen[0])
+  await page.clock.runFor(72000)
+  assert.ok((await progress()).every(v=>v===100))
+  assert.equal(await page.evaluate(()=>rtTimer),null)
+  await toggle.click()
+  assert.ok((await progress()).every(v=>v<100))
+  await scope('江苏分公司',1)
+  await scope('郑州分公司',1)
+  await scope('广东分公司',0)
+  assert.equal(await page.evaluate(()=>rtTimer),null)
+  await view.locator('.rt-empty').waitFor()
+  await scope('苏州分公司',2)
+  await rows.first().click()
+  await view.locator('.rt-entry').first().waitFor()
+  assert.equal(await view.locator('#rt-agent').inputValue(),'RA-1002')
+  assert.equal(await page.evaluate(()=>rtTimer),null)
+  await fromMenu()
+  await scope('全公司',6)
+  await view.locator('.rt-nav [data-go$="/overview"]').click()
+  await view.locator('.pfmon').waitFor()
+  assert.equal(await page.evaluate(()=>rtTimer),null)
+  await fromMenu()
+  await page.locator('[data-job-toggle]').click()
+  await page.locator('#roleSeg [data-role=product]').click()
+  await page.locator('#view-home.on').waitFor()
+  assert.equal(await page.evaluate(()=>rtTimer),null)
+  await page.goto(file+live)
+  await view.locator('.guard').waitFor()
+  assert.equal(await rows.count(),0)
+  assert.deepEqual(errors,[])
+  console.log('PASS',width,'实时作业动态更新、暂停与继续、完成重播、机构筛选、历史日志、切页停止、角色权限及离线运行')
+ }finally{await page.close()}
+}
+;(async()=>{
+ const browser=await chromium.launch(fs.existsSync(chrome)?{executablePath:chrome}:{})
+ try{await Promise.all([run(browser,1440),run(browser,390)])}finally{await browser.close()}
+})().catch(err=>{console.error(err);process.exitCode=1})
